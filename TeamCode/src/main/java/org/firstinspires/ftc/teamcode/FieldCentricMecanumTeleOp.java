@@ -104,6 +104,9 @@ public class FieldCentricMecanumTeleOp extends LinearOpMode {
             double x = gamepad1.left_stick_x;
             double rx = gamepad1.right_stick_x;
 
+            // Precision mode
+            double multiplier = gamepad1.left_trigger > 0.1 ? 0.3 : 1.0;
+
             // Reset yaw when Options is pressed
             if (gamepad1.options) {
                 imu.resetYaw(); //sets current angle to 0
@@ -125,10 +128,10 @@ public class FieldCentricMecanumTeleOp extends LinearOpMode {
             double frontRightPower = (rotY - rotX - rx) / denominator;
             double backRightPower = (rotY + rotX - rx) / denominator;
 
-            frontLeftMotor.setPower(frontLeftPower);
-            backLeftMotor.setPower(backLeftPower);
-            frontRightMotor.setPower(frontRightPower);
-            backRightMotor.setPower(backRightPower);
+            frontLeftMotor.setPower(frontLeftPower*multiplier);
+            backLeftMotor.setPower(backLeftPower*multiplier);
+            frontRightMotor.setPower(frontRightPower*multiplier);
+            backRightMotor.setPower(backRightPower*multiplier);
         }
     }
 }
